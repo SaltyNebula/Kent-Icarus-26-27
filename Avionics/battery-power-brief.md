@@ -70,7 +70,7 @@ This is the bit that checks the battery lasts long enough.
 
 ---
 
-## ⚠️ "OEM warning" on bare 18650 cells: is it a problem?
+## ⚠️ I got a "OEM warning" on the bare 18650 cells: is it a problem?
 
 **No, as long as we handle it properly.** Lots of UK shops say "for OEM pack use only". That just means the bare cell has **no built-in safety circuit** and is meant to go inside a properly built pack, which is basically what we're building. To do that safely:
 

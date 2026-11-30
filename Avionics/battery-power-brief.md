@@ -82,11 +82,11 @@ It's fine. It just means the cell has no built-in safety circuit, so **we** add 
 - **Charge outside the rocket** on a proper Li-ion charger.
 - **Don't run it below ~3.0 V.**
 
-**Or:** a protected 18650 has the safety circuit built in. Its cut-off must be at least 6-8 A, and it's ~69 mm long, so check it fits the cradle.
+**Or:** a protected 18650 has the safety circuit built in. Its cut-off must be at least 6-8 A, and it's ~69 mm long, so we need to check if it fits the cradle.
 
 ## 🔩 Mounting the big battery
 
-- **Round cells are allowed.** The NRC spec has no rule on battery shape or chemistry. The rules that matter are "nothing can move under launch/parachute loads" (`ESS-003`) and the outside switch (`ESS-002`). The spec also says to follow the UKRA Safety Code (`ARY-002`), so it's worth a quick check there too.
+- **Round cells are allowed.** The NRC spec has no rule on battery shape or chemistry. The rules that matter are "nothing can move under launch/parachute loads" (`ESS-003`) and the outside switch (`ESS-002`). The spec also says to follow the UKRA Safety Code (`ARY-002`), so i guess it's worth a quick check there too.
 - **Size:** about **18 mm × 65 mm**, ~48 g.
 - **No spring or snap-in holders.** Launch G squashes the spring, and the cell loses contact for a split second, which causes a brownout.
 - **3D-printed cradle** on the avionics sled, with 2 zip ties over a thin foam/rubber pad (or epoxy).

@@ -31,7 +31,7 @@ We're using **two batteries**:
 
 This is the bit that checks the battery lasts long enough.
 
-**Our assumptions:**
+**Assumptions:**
 - The customer payload uses 7.5 W.
 - Our board uses about 1 W.
 - The regulators waste about 10%.
@@ -78,9 +78,9 @@ This is the bit that checks the battery lasts long enough.
 3. **Charge it outside the rocket** in a proper Li-ion charger (Nitecore/XTAR-style smart charger). Never charge it inside the rocket.
 4. **Don't run it flat.** Stop at about 3.0 V. Our regulator plan and voltage logging cover this.
 
-**Alternative:** buy a **protected** 18650 (it has the safety circuit built in), e.g. the Keeppower or XTAR protected 3500 mAh below. Watch out for two things:
+**Alternative:** buy a **protected** 18650 (it has the safety circuit built in), e.g. the Keeppower or XTAR protected 3500 mAh below. We need to watch out for two things:
 - **The safety circuit must allow at least 6-8 A.** Last year's pack cut off at 2.2 A, which caused their brownout. Both listings say 10 A max, but neither gives the exact cut-off figure.
-- **Protected cells are a bit longer (~69 mm)**, so check the holder fits.
+- **Protected cells are a bit longer (~69 mm)**, so we got to check if the holder fits.
 
 ---
 
@@ -90,7 +90,7 @@ This is the bit that checks the battery lasts long enough.
 |---|---|---|
 | Rideshare board reset and logged **no flight data** | One small battery (2.2 A max) ran everything at ~1.56 A, with no spare power and no capacitors to smooth spikes. SD writes and display refreshes dropped the voltage and reset the board. | A cell rated 10 A for ~4 A peak use, separate regulators, capacitors on every rail, and firmware that copes with spikes |
 | **Parachute never opened**, rocket came in ballistic | The altimeter waited for a "freefall" reading on its accelerometer. The rocket tipped sideways at the top, so that reading never came. | An altimeter that uses **air pressure** (works whatever angle the rocket is at) **plus** the motor ejection charge as backup |
-| Flew on a **different motor** than planned | Their motor was taken on the day | Pressure-based deployment doesn't care which motor flies. Re-check the backup delay on the day. |
+| Flew on a **different motor** than planned | Their motor was taken on the day | Pressure-based deployment doesn't care which motor flies. We can Re-check the backup delay on the day. |
 
 ---
 
@@ -134,7 +134,7 @@ This is the bit that checks the battery lasts long enough.
 
 ## 🛒 Where to buy (checked 30 Nov 2026)
 
-Stock changes all the time, so **check again before ordering**. Prices include VAT unless noted.
+Stock changes all the time, so ** we need to check again before ordering**. Prices include VAT unless noted.
 
 | Item | Main link | Price / stock | Backup option |
 |---|---|---|---|

@@ -1,4 +1,5 @@
 #  Battery & Power Brief (Avionics)
+Mubarak
 
 **Status:** proposal, waiting on team review · **Last updated:** 30 Nov 2026
 **Rules we're following:** UKSEDS NRC 2026-27 Requirements Spec (V02). Codes like `ESS-002` are the requirement numbers in that spec.

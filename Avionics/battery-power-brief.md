@@ -12,11 +12,11 @@ We're using **two batteries**:
 
 | | What to buy | What it powers | Weight | Will it last? |
 |---|---|---|---|---|
-| **Big battery** | 1x **LG MJ1 18650** cell (3500 mAh) | The customer's payload (5 V) + our flight computer / rideshare board (3.3 V) | ~49 g | Yes, about **70 min** vs the **45 min** we need (1.55x) |
-| **Small battery** | 1x **1S 300 mAh LiPo** | **Only** the recovery altimeter (the thing that pops the parachute) | ~7 g | Yes, about 3.7x what it needs |
+| **Big battery** | 1x **3500 mAh 18650** cell with welded tabs (LG MJ1 or BAK 35E) | The customer's payload (5 V) + our flight computer / rideshare board (3.3 V) | ~48-49 g | Yes, about **70 min** vs the **45 min** we need (1.55x) |
+| **Small battery** | 1x **1S 150 mAh LiPo** (JST-PH) | **Only** the recovery altimeter, an **Eggtimer Apogee** (the thing that pops the parachute) | ~4 g | Yes, way more than enough (about 18x) |
 
-- **Both batteries plus regulators come to about 58 g.**
-- **For the parachute,** a store-bought altimeter that uses air pressure to spot apogee does the main job. The motor's own ejection charge is the backup.
+- **Both batteries plus regulators come to about 55 g.**
+- **For the parachute,** the Eggtimer Apogee (shop-bought, uses air pressure to spot apogee) does the main job. The motor's own ejection charge is the backup.
 
 ---
 
@@ -60,28 +60,37 @@ This is the bit that checks the battery lasts long enough.
 
 ## ⚡ Power budget (small battery)
 
+The Eggtimer Apogee's user guide says it draws **about 5 mA** while running.
+
 | Stage | How long | Current | Charge used |
 |---|---|---|---|
-| Waiting before the pad (worst case) | 60 min | 50 mA | 0.050 Ah |
-| On the pad | 15 min | 50 mA | 0.013 Ah |
-| Flight + beeping out the altitude | 13 min | 50 mA | 0.011 Ah |
+| Waiting before the pad (worst case) | 60 min | 5 mA | 5.0 mAh |
+| On the pad | 15 min | 5 mA | 1.3 mAh |
+| Flight + beeping out the altitude | 13 min | 5 mA | 1.1 mAh |
 | Firing the e-match (tiny igniter for the charge) | under 1 s | 1-3 A spike | basically nothing |
-| **Total vs 0.27 Ah available** | | | **0.074 Ah, about 3.7x spare** |
+| **Total vs ~135 mAh usable (150 mAh pack)** | | | **~7.4 mAh, about 18x spare** |
+
+So capacity isn't the issue for this battery. What matters is **correct voltage and polarity** (see the altimeter section).
 
 ---
 
-## ⚠️ I got a "OEM warning" on the bare 18650 cells: is it a problem?
+## ⚠️ "OEM warning" on bare 18650 cells (short version)
 
-**No, as long as we handle it properly.** Lots of UK shops say "for OEM pack use only". That just means the bare cell has **no built-in safety circuit** and is meant to go inside a properly built pack, which is basically what we're building. To do that safely:
+It's fine. It just means the cell has no built-in safety circuit, so **we** add the safety bits:
+- **Tabs, not solder:** buy it with welded nickel tabs and solder only to the tabs.
+- **Fuse (~5 A)** right at the + tab.
+- **Charge outside the rocket** on a proper Li-ion charger.
+- **Don't run it below ~3.0 V.**
 
-1. **Use a proper holder or spot-welded tabs.** Never solder straight onto the cell; the heat damages it. The Keystone 1043 holder (link below) is fine, but strap or glue the cell in so it can't pop out under launch loads.
-2. **Put a fuse (~5 A) right after the battery,** so a short circuit blows the fuse instead of cooking the cell.
-3. **Charge it outside the rocket** in a proper Li-ion charger (Nitecore/XTAR-style smart charger). Never charge it inside the rocket.
-4. **Don't run it flat.** Stop at about 3.0 V. Our regulator plan and voltage logging cover this.
+**Or:** a protected 18650 has the safety circuit built in. Its cut-off must be at least 6-8 A, and it's ~69 mm long, so check it fits the cradle.
 
-**Alternative:** buy a **protected** 18650 (it has the safety circuit built in), e.g. the Keeppower or XTAR protected 3500 mAh below. We need to watch out for two things:
-- **The safety circuit must allow at least 6-8 A.** Last year's pack cut off at 2.2 A, which caused their brownout. Both listings say 10 A max, but neither gives the exact cut-off figure.
-- **Protected cells are a bit longer (~69 mm)**, so we got to check if the holder fits.
+## 🔩 Mounting the big battery
+
+- **Round cells are allowed.** The NRC spec has no rule on battery shape or chemistry. The rules that matter are "nothing can move under launch/parachute loads" (`ESS-003`) and the outside switch (`ESS-002`). The spec also says to follow the UKRA Safety Code (`ARY-002`), so it's worth a quick check there too.
+- **Size:** about **18 mm × 65 mm**, ~48 g.
+- **No spring or snap-in holders.** Launch G squashes the spring, and the cell loses contact for a split second, which causes a brownout.
+- **3D-printed cradle** on the avionics sled, with 2 zip ties over a thin foam/rubber pad (or epoxy).
+- **Tape or heatshrink over the tabs,** and zip-tie the wires so a tug can't rip a tab off.
 
 ---
 
@@ -91,7 +100,7 @@ This is the bit that checks the battery lasts long enough.
 |---|---|---|
 | Rideshare board reset and logged **no flight data** | One small battery (2.2 A max) ran everything at ~1.56 A, with no spare power and no capacitors to smooth spikes. SD writes and display refreshes dropped the voltage and reset the board. | A cell rated 10 A for ~4 A peak use, separate regulators, capacitors on every rail, and firmware that copes with spikes |
 | **Parachute never opened**, rocket came in ballistic | The altimeter waited for a "freefall" reading on its accelerometer. The rocket tipped sideways at the top, so that reading never came. | An altimeter that uses **air pressure** (works whatever angle the rocket is at) **plus** the motor ejection charge as backup |
-| Flew on a **different motor** than planned | Their motor was taken on the day | Pressure-based deployment doesn't care which motor flies. We can Re-check the backup delay on the day. |
+| Flew on a **different motor** than planned | Their motor was taken on the day | Pressure-based deployment doesn't care which motor flies. We can re-check the backup delay on the day. |
 
 ---
 
@@ -99,7 +108,7 @@ This is the bit that checks the battery lasts long enough.
 
 1. **Plenty of spare current.** We need ~4 A at worst and the MJ1 can give 10 A.
 2. **"Star" wiring:** battery → switch → **two separate fused branches**.
-   - One branch goes to the **5 V regulator** for the customer payload's female XT30 (`CPD-001`, `CPD-004`). It must give ≥2 A even when the battery is low (3.0 V).
+   - One goes to the **5 V regulator** for the customer payload's female XT30 (`CPD-001`, `CPD-004`). It must give ≥2 A even when the battery is low (3.0 V).
    - The other goes to a **3.3 V regulator** on our board.
    - Don't power our board off the 5 V line.
 3. **Use switching regulators only, not "LDO"/linear ones.** Linear regulators waste power and stop working once the battery dips. That was part of last year's problem.
@@ -127,44 +136,33 @@ This is the bit that checks the battery lasts long enough.
 ## Switches & holes
 
 - **The big battery switch must be reachable from outside** (`ESS-002`, arm within 5 min).
-- **The altimeter needs an outside disarm switch** and stays off until the rocket is on the pad (`RRS-008`).
+- **The altimeter needs an outside disarm switch** and stays off until the rocket is on the pad (`RRS-008`). The Eggtimer Apogee's **built-in screw switch** does this if there's an access hole in the body tube.
 - **Switches mustn't flip** under launch or parachute loads (`ESS-003`).
 - **Small air holes** are needed in the altimeter bay and the customer bay so the pressure sensors work (`CPD-010`).
+  - **Altimeter bay:** the Eggtimer guide's rule of thumb is one 1/4" hole per 100 sq in of bay volume. If the screw-switch access hole goes into that bay, it already counts.
+  - **Placement:** don't put the sensor right opposite a hole.
 
 ---
 
-## 🛒 Where to buy (checked 30 Nov 2026)
+## Recovery altimeter: Eggtimer Apogee ✅
 
-Stock changes all the time, so ** we need to check again before ordering**. Prices include VAT unless noted.
+**This is our pick.** Its user guide confirms it **uses a barometric pressure sensor** to find apogee, and it's "mach immune", so deployment is blocked until the rocket slows near apogee. It's also the cheapest option and **in stock in the UK**.
 
-| Item | Main link | Price / stock | Backup option |
-|---|---|---|---|
-| **Big battery:** LG MJ1 18650, unprotected (get 2, one spare) | [HobbyRC](https://www.hobbyrc.co.uk/lg-mj1-3500mah-10a-18650-cell) | £7.75, **in stock**, 49 g | [Unmanned Tech 2-pack](https://www.unmannedtechshop.co.uk/products/mj1-3500mah-18650-battery-2pc) £9.99 (sold out); [NKON](https://www.nkon.nl/en/inr18650-mj1.html) (NL, sold out) |
-| **Big battery, protected version** (if you'd rather) | [Keeppower 18650 3500 protected, NKON](https://nkon.nl/en/keeppower-18650-3500-li-ion-flat-top.html) | €9.75, **in stock**, 49.3 g, 69.1 mm long | [XTAR 18650 3500 protected 10 A, NKON](https://nkon.nl/en/xtar-18650-3500-protected-10a.html) €13.95, **in stock**, 51 g |
-| **Backup cell choice:** Molicel P28A | [Unmanned Tech](https://www.unmannedtechshop.co.uk/products/molicel-inr18650-p28a-18650-battery-2800mah-35a) | £3.99, sold out | [NKON](https://www.nkon.nl/en/rechargeable/li-ion/18650-size/molicel-inr18650-p28a-2800mah-35a.html) |
-| **18650 holder** | [Rapid: Keystone 1043](https://www.rapidonline.com/keystone-1043-battery-tray-1x-18650-secure-through-hole-compact-holder-09-6225) | ~£3.18, **in stock** (check VAT) | [Farnell: Keystone 1043P](https://uk.farnell.com/keystone/1043p/battery-holder-18650-th/dp/2673609) |
-| **5 V regulator** (customer payload) | [Cool Components: Pololu S13V30F5](https://coolcomponents.co.uk/products/5v-step-up-step-down-voltage-regulator-s13v30f5) | £19.73, **in stock** (4 left) | [The Pi Hut](https://thepihut.com/products/pololu-5v-3a-step-up-step-down-voltage-regulator-s13v30f5) £16.50 (sold out); [RobotShop UK](https://uk.robotshop.com/products/5v-step-up-step-down-voltage-regulator-s13v30f5) |
-| **3.3 V regulator** (our board) | Goes on our PCB design (a buck-boost chip rated ≥1 A) | — | — |
-| **XT30 connectors** (we supply the female) | [Overlander XT30U pair](https://overlander.co.uk/xt30u-connectors-1-pair.html) | £1.09, **in stock** | [Unmanned Tech XT30U 10-pack](https://www.unmannedtechshop.co.uk/products/xt30u-connectors-pack-of-10) |
-| **Small battery:** 1S 300 mAh 30C LiPo, JST-PH 2.0 (get 2-3) | [Unmanned Tech 300 mAh 1S](https://www.unmannedtechshop.co.uk/products/300mah-1s-hv-30c-lipo-battery-for-moblite6-and-mobula-6) | £2.95, 6.5 g, sold out | [RobotShop UK: iFlight 300 mAh 1S (5-pack)](https://uk.robotshop.com/products/iflight-fullsend-1s-hv-300mah-40c-lipo-batteray-ph20-5pcs-pack) (stock not checked); [Overlander 1000 mAh 1S](https://overlander.co.uk/lipo-batteries/1000mah-3-7v-1s-25c-lipo-battery.html) £4.58 (heavier, 28.5 g) |
+What the guide says we need to get right:
+- **Battery: 1S LiPo only, never above 4.2 V.** No 2S, no 9 V, and **no "HV" LiPos** (they charge to 4.35 V). Any of those can permanently damage it.
+- **Connector: on-board JST-PH, designed around the SparkFun 110 mAh battery.** Some brands (notably E-Flite) wire JST-PH **backwards**, which kills the board. **Check polarity with a multimeter before plugging in:** red/+ must go to the "+" pad.
+- **Charger: match it to the battery.** Charge at **≤1C** (150 mA max for a 150 mAh pack). The guide recommends the **Adafruit #1304 / #1905** (100 mA) or **SparkFun PRT-14380** chargers.
+- **Mounting: use 4 small screws (#4) with nylon washers, not double-sided tape.** Tape can come loose under G and from the torque of turning the screw switch.
+- **Size and weight:** 1.75" × 0.9" (~44 × 23 mm), about 5 g.
+- **One deployment event (apogee only).** That's fine at 2000 ft, since dual deploy is only required above 3000 ft (`MIS-002`).
 
-**Note on the small LiPos:** "HV" packs charge to 4.35 V. Either charge them to a normal 4.2 V, or check the altimeter is fine with 4.35 V.
+**Backups if it sells out:**
+- **Altus Metrum EasyMini:** barometric, confirmed. Out of stock in the UK; sold by the maker in the US at [shop.gag.com](https://shop.gag.com).
+- **Missile Works RRC3+:** barometric, confirmed. Sold out at [LOC Precision](https://locprecision.com/products/missile-works-rrc3).
 
-### Recovery altimeter: options and stock
-
-It **must sense apogee with air pressure (barometric)**, not by waiting for freefall like last year's.
-
-| Altimeter | Senses apogee by | Price / stock | Notes |
-|---|---|---|---|
-| **Altus Metrum EasyMini** ⭐ | **Air pressure (confirmed)** | ~£95 at [modelrockets.co.uk](https://modelrockets.co.uk/no/ukroc-26-2026-no/altimeters-for-ukroc-no/easymini-barometer-opptak-dobbel-distribusjon-h%C3%B8ydem%C3%A5ler-altus-metrum), **out of stock**. Also sold direct from the maker's US shop: [shop.gag.com](https://shop.gag.com) (import fees apply). | 6.5 g, runs on 3.7-12 V, logs the flight. Our first choice. |
-| **Missile Works RRC3+** | **Air pressure (confirmed)** | $74.95 at [LOC Precision](https://locprecision.com/products/missile-works-rrc3) (US), **sold out** | ~14 g, works best on 9 V (3.5-10 V). Good backup choice. |
-| **Eggtimer Apogee** | Not stated on the listings. **Ask Eggtimer or check the manual first.** | ~£35.95 at [modelrockets.co.uk](https://modelrockets.co.uk/electronics-and-payloads/dual-deployment/eggtimer-apogee-deployment-controller-ready-soldered), **in stock**; $44.49 at [Contrail Rockets](https://contrailrockets.com/product/eggtimer-apogee-altimeter) (US) | Cheapest; fires e-matches; runs on 1S LiPo; built-in screw switch |
-
-❌ **Don't buy these for recovery:**
-- **Nano V1:** in stock, but it's only a data logger and can't fire a charge.
-- **Mercury V1 / Mercury PLUS:** last year's failure used this family. Only use it if you confirm it detects apogee by air pressure.
-
-**When will things be back in stock?** I can't tell from the shop pages, as none of them give a restock date. Things often come back within a few weeks, but there's no guarantee for January. **Best move: email modelrockets.co.uk now** and ask about EasyMini restock dates or backorders. If the answer is "not before January", order the EasyMini direct from the US shop, or confirm the Eggtimer Apogee uses a pressure sensor and get that. Order early either way, because we also have to **test** it before launch (`RRS-005`).
+❌ **Don't buy for recovery:**
+- **Nano V1:** a logger only, it can't fire a charge.
+- **Mercury V1 / PLUS:** last year's freefall-trigger family.
 
 ### Backup parachute deployment (motor ejection)
 
@@ -174,23 +172,49 @@ It **must sense apogee with air pressure (barometric)**, not by waiting for free
 
 ---
 
+## 🛒 Where to buy (checked 30 Nov 2026)
+
+Stock changes all the time, so **we need to check again before ordering**. Prices include VAT unless noted.
+
+| Item | Main link | Price / stock | Backup option |
+|---|---|---|---|
+| **Big battery, with tabs** (get 2, one spare) | [NKON: BAK N18650CR-35E 3500 mAh, 10.5 A](https://eu.nkon.nl/bak-n18650cr-35e-3500mah-10-5a.html), ordered with solder tags ([how tags work](https://www.nkon.nl/en/tag-details)) | €2.25/cell + €5 tag fee, **in stock**, 48 g. Tags add ~1 week. | [LG MJ1 at NKON](https://www.nkon.nl/en/inr18650-mj1.html) with tags if back in stock; [HobbyRC LG MJ1](https://www.hobbyrc.co.uk/lg-mj1-3500mah-10a-18650-cell) £7.75, in stock, bare, only if someone can spot-weld tabs |
+| **Big battery, protected version** (if you'd rather) | [Keeppower 18650 3500 protected, NKON](https://nkon.nl/en/keeppower-18650-3500-li-ion-flat-top.html) | €9.75, **in stock**, 49.3 g, 69.1 mm long | [XTAR 18650 3500 protected 10 A, NKON](https://nkon.nl/en/xtar-18650-3500-protected-10a.html) €13.95, **in stock**, 51 g |
+| **Backup cell choice:** Molicel P28A | [Unmanned Tech](https://www.unmannedtechshop.co.uk/products/molicel-inr18650-p28a-18650-battery-2800mah-35a) | £3.99, sold out | [NKON](https://www.nkon.nl/en/rechargeable/li-ion/18650-size/molicel-inr18650-p28a-2800mah-35a.html) |
+| **Cell mount** (no spring holders) | 3D-printed cradle + 2 zip ties + foam pad (or epoxy) | ~free | Kapton tape / heatshrink for the tabs |
+| **Fuse at the + tab** | Inline mini blade fuse holder + 5 A fuse, or a PTC polyfuse | a few £ (Rapid, RS, Farnell) | — |
+| **18650 charger** | Any smart Li-ion charger that takes 18650s (e.g. XTAR / Nitecore type) | — | Tabbed cells won't fit some chargers; ask NKON or check the charger's slot |
+| **5 V regulator** (customer payload) | [Cool Components: Pololu S13V30F5](https://coolcomponents.co.uk/products/5v-step-up-step-down-voltage-regulator-s13v30f5) | £19.73, **in stock** (4 left) | [The Pi Hut](https://thepihut.com/products/pololu-5v-3a-step-up-step-down-voltage-regulator-s13v30f5) £16.50 (sold out); [RobotShop UK](https://uk.robotshop.com/products/5v-step-up-step-down-voltage-regulator-s13v30f5) |
+| **3.3 V regulator** (our board) | Goes on our PCB design (a buck-boost chip rated ≥1 A) | — | — |
+| **XT30 connectors** (we supply the female) | [Overlander XT30U pair](https://overlander.co.uk/xt30u-connectors-1-pair.html) | £1.09, **in stock** | [Unmanned Tech XT30U 10-pack](https://www.unmannedtechshop.co.uk/products/xt30u-connectors-pack-of-10) |
+| **Altimeter** | [modelrockets.co.uk: Eggtimer Apogee, ready soldered](https://modelrockets.co.uk/electronics-and-payloads/dual-deployment/eggtimer-apogee-deployment-controller-ready-soldered) | ~£35.95, **in stock** | [Contrail Rockets](https://contrailrockets.com/product/eggtimer-apogee-altimeter) $44.49 (US, in stock) |
+| **Small battery** (get 2-3): 1S 150 mAh LiPo, JST-PH | [The Pi Hut 150 mAh 3.7 V LiPo](https://thepihut.com/products/150mah-3-7v-lipo-battery) | £5.50, **in stock**, standard 4.2 V LiPo with built-in protection | [SparkFun 110 mAh (the one Eggtimer designs around)](https://www.sparkfun.com/lithium-ion-battery-110mah.html) $7.53, US |
+| **Small LiPo charger** | [The Pi Hut: Adafruit Micro Lipo v2 (#1304)](https://thepihut.com/products/adafruit-micro-lipo-usb-liion-lipoly-charger-v1) | £5.70, **in stock**, 100 mA (keep it on 100 mA, not 500 mA) | [The Pi Hut: SparkFun adjustable charger PRT-14380](https://thepihut.com/products/sparkfun-adjustable-lipo-charger) £12.80, in stock (set it to ≤150 mA first) |
+
+**Notes:**
+- **Small LiPo polarity:** the Pi Hut page says to check the device's polarity and swap the JST pins if needed. **Meter it before plugging it into the Eggtimer.**
+- **Avoid HV packs for the Eggtimer.** That rules out the Unmanned Tech 300 mAh HV and the RobotShop iFlight HV pack, unless you only ever charge them to 4.2 V.
+- **The RobotShop iFlight "due date" of 22/01/2027** is when RobotShop *expects to receive it* from their supplier. It's an estimate and could slip, and it ships to you after that. Fallback only.
+- **Stock:** shops don't give restock dates. If something we need goes out of stock, email the shop and ask about back-orders.
+
+---
+
 ## Open questions for the team
 
 - [ ] **Is the flight computer the same board as the rideshare PCB?** (Recommended: it's lighter and gives a better battery margin.)
 - [ ] **Where does the flight computer go?** It needs to be in the same section as the big battery and the customer bay.
 - [ ] **How much power does our board really use?** Measure it once it's built.
-- [ ] **Which altimeter?** EasyMini if we can get it, otherwise the RRC3+, or the Eggtimer Apogee once its sensor is confirmed.
+- [ ] **Altimeter:** Eggtimer Apogee unless the team objects (barometric confirmed, cheap, in stock).
 - [ ] **Which motor, and what delay options** does it have?
 
 ## Next steps (January)
 
 1. **Order:**
-   - MJ1 cells (×2) + holder + fuse
+   - 2 tabbed 18650 cells + fuse + 18650 charger
    - S13V30F5 regulator
    - XT30 pair
-   - small LiPos
-   - altimeter
-   - a Li-ion charger
+   - Eggtimer Apogee
+   - 2-3 small 150 mAh LiPos + Adafruit charger
 2. **Bench test the big battery.** With the cell at about 3.2 V, connect a 3.3 Ω / 10 W+ resistor to the 5 V output (it acts like the customer payload) and run our board at the same time, with SD, display and radio all busy. Watch on a scope that the 3.3 V line never drops below ~3.0 V. Then do a 60-minute run from a full charge.
-3. **Test the altimeter** in a sealed jar or vacuum chamber with a test e-match or bulb (`RRS-005`).
+3. **Test the altimeter** in a sealed jar or vacuum chamber with a test e-match or bulb (`RRS-005`). Check the small LiPo's polarity with a meter first.
 4. **Agree with Structures** where the switch holes and air holes go.

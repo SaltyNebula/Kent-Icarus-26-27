@@ -96,7 +96,7 @@ It's fine. It just means the cell has no built-in safety circuit, so **we** add 
 
 ## Lessons from last year (so we don't repeat them)
 
-| What went wrong | Why | What we're doing instead |
+| What went wrong | Why | What we can do instead |
 |---|---|---|
 | Rideshare board reset and logged **no flight data** | One small battery (2.2 A max) ran everything at ~1.56 A, with no spare power and no capacitors to smooth spikes. SD writes and display refreshes dropped the voltage and reset the board. | A cell rated 10 A for ~4 A peak use, separate regulators, capacitors on every rail, and firmware that copes with spikes |
 | **Parachute never opened**, rocket came in ballistic | The altimeter waited for a "freefall" reading on its accelerometer. The rocket tipped sideways at the top, so that reading never came. | An altimeter that uses **air pressure** (works whatever angle the rocket is at) **plus** the motor ejection charge as backup |

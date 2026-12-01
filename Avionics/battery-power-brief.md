@@ -28,7 +28,7 @@ We're using **two batteries**:
 
 ---
 
-## ⚡ Power budget (big battery)
+##  Power budget (big battery)
 
 This is the bit that checks the battery lasts long enough.
 
@@ -58,7 +58,7 @@ This is the bit that checks the battery lasts long enough.
 
 **Main takeaway: the big battery needs a switch you can reach from outside the rocket** (`ESS-002`). Otherwise it has to stay on for an extra hour, and one cell isn't enough.
 
-## ⚡ Power budget (small battery)
+##  Power budget (small battery)
 
 The Eggtimer Apogee's user guide says it draws **about 5 mA** while running.
 
@@ -74,7 +74,7 @@ So capacity isn't the issue for this battery. What matters is **correct voltage 
 
 ---
 
-## ⚠️ I came across an "OEM warning" about bare 18650 cells
+## I came across an "OEM warning" about bare 18650 cells
 
 It's fine. It just means the cell has no built-in safety circuit, so **we** add the safety bits:
 - **Tabs, not solder:** buy it with welded nickel tabs and solder only to the tabs.
@@ -144,7 +144,7 @@ It's fine. It just means the cell has no built-in safety circuit, so **we** add 
 
 ---
 
-## Recovery altimeter: Eggtimer Apogee ✅
+## Recovery altimeter: Eggtimer Apogee
 
 **This is what i think would be the best for us.** Its user guide confirms it **uses a barometric pressure sensor** to find apogee, and it's "mach immune", so deployment is blocked until the rocket slows near apogee. It's also the cheapest option and **in stock in the UK**.
 
@@ -156,7 +156,7 @@ What the guide says we need to get right:
 - **Size and weight:** 1.75" × 0.9" (~44 × 23 mm), about 5 g.
 - **One deployment event (apogee only).** That's fine at 2000 ft, since dual deploy is only required above 3000 ft (`MIS-002`).
 
-❌ **Don't buy for recovery:**
+ **Don't buy for recovery:**
 - **Nano V1:** a logger only, it can't fire a charge.
 - **Mercury V1 / PLUS:** last year's freefall-trigger family.
 

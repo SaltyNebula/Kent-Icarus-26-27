@@ -74,7 +74,7 @@ So capacity isn't the issue for this battery. What matters is **correct voltage 
 
 ---
 
-## ⚠️ "OEM warning" on bare 18650 cells
+## ⚠️ I came across an "OEM warning" about bare 18650 cells
 
 It's fine. It just means the cell has no built-in safety circuit, so **we** add the safety bits:
 - **Tabs, not solder:** buy it with welded nickel tabs and solder only to the tabs.

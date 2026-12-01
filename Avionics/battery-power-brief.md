@@ -146,7 +146,7 @@ It's fine. It just means the cell has no built-in safety circuit, so **we** add 
 
 ## Recovery altimeter: Eggtimer Apogee ✅
 
-**This is our pick.** Its user guide confirms it **uses a barometric pressure sensor** to find apogee, and it's "mach immune", so deployment is blocked until the rocket slows near apogee. It's also the cheapest option and **in stock in the UK**.
+**This is what i think would be the best for us.** Its user guide confirms it **uses a barometric pressure sensor** to find apogee, and it's "mach immune", so deployment is blocked until the rocket slows near apogee. It's also the cheapest option and **in stock in the UK**.
 
 What the guide says we need to get right:
 - **Battery: 1S LiPo only, never above 4.2 V.** No 2S, no 9 V, and **no "HV" LiPos** (they charge to 4.35 V). Any of those can permanently damage it.
@@ -156,17 +156,13 @@ What the guide says we need to get right:
 - **Size and weight:** 1.75" × 0.9" (~44 × 23 mm), about 5 g.
 - **One deployment event (apogee only).** That's fine at 2000 ft, since dual deploy is only required above 3000 ft (`MIS-002`).
 
-**Backups if it sells out:**
-- **Altus Metrum EasyMini:** barometric, confirmed. Out of stock in the UK; sold by the maker in the US at [shop.gag.com](https://shop.gag.com).
-- **Missile Works RRC3+:** barometric, confirmed. Sold out at [LOC Precision](https://locprecision.com/products/missile-works-rrc3).
-
 ❌ **Don't buy for recovery:**
 - **Nano V1:** a logger only, it can't fire a charge.
 - **Mercury V1 / PLUS:** last year's freefall-trigger family.
 
 ### Backup parachute deployment (motor ejection)
 
-- **Set the motor's delay to just after apogee** (1-2 s later than the simulated burnout-to-apogee time), so the altimeter fires first and the motor charge backs it up.
+- **We should set the motor's delay to just after apogee** (1-2 s later than the simulated burnout-to-apogee time), so the altimeter fires first and the motor charge backs it up.
 - **The bay and shock cord must survive both charges going off.** That means eye bolts through bulkheads (`RRS-009`) and a Kevlar cord at least 5x the rocket length (`RRS-010`, `RRS-011`).
 - **If they swap our motor on the day, re-check the delay.** Bring the delay tool and the OpenRocket file.
 
@@ -183,7 +179,7 @@ Stock changes all the time, so **we need to check again before ordering**. Price
 | **Backup cell choice:** Molicel P28A | [Unmanned Tech](https://www.unmannedtechshop.co.uk/products/molicel-inr18650-p28a-18650-battery-2800mah-35a) | £3.99, sold out | [NKON](https://www.nkon.nl/en/rechargeable/li-ion/18650-size/molicel-inr18650-p28a-2800mah-35a.html) |
 | **Cell mount** (no spring holders) | 3D-printed cradle + 2 zip ties + foam pad (or epoxy) | ~free | Kapton tape / heatshrink for the tabs |
 | **Fuse at the + tab** | Inline mini blade fuse holder + 5 A fuse, or a PTC polyfuse | a few £ (Rapid, RS, Farnell) | — |
-| **18650 charger** | Any smart Li-ion charger that takes 18650s (e.g. XTAR / Nitecore type) | — | Tabbed cells won't fit some chargers; ask NKON or check the charger's slot |
+| **18650 charger** | Any smart Li-ion charger that takes 18650s (e.g. XTAR / Nitecore type) | — | Tabbed cells won't fit some chargers; we could ask NKON or check the charger's slot ourselves |
 | **5 V regulator** (customer payload) | [Cool Components: Pololu S13V30F5](https://coolcomponents.co.uk/products/5v-step-up-step-down-voltage-regulator-s13v30f5) | £19.73, **in stock** (4 left) | [The Pi Hut](https://thepihut.com/products/pololu-5v-3a-step-up-step-down-voltage-regulator-s13v30f5) £16.50 (sold out); [RobotShop UK](https://uk.robotshop.com/products/5v-step-up-step-down-voltage-regulator-s13v30f5) |
 | **3.3 V regulator** (our board) | Goes on our PCB design (a buck-boost chip rated ≥1 A) | — | — |
 | **XT30 connectors** (we supply the female) | [Overlander XT30U pair](https://overlander.co.uk/xt30u-connectors-1-pair.html) | £1.09, **in stock** | [Unmanned Tech XT30U 10-pack](https://www.unmannedtechshop.co.uk/products/xt30u-connectors-pack-of-10) |
@@ -193,19 +189,10 @@ Stock changes all the time, so **we need to check again before ordering**. Price
 
 **Notes:**
 - **Small LiPo polarity:** the Pi Hut page says to check the device's polarity and swap the JST pins if needed. **Meter it before plugging it into the Eggtimer.**
-- **Avoid HV packs for the Eggtimer.** That rules out the Unmanned Tech 300 mAh HV and the RobotShop iFlight HV pack, unless you only ever charge them to 4.2 V.
-- **The RobotShop iFlight "due date" of 22/01/2027** is when RobotShop *expects to receive it* from their supplier. It's an estimate and could slip, and it ships to you after that. Fallback only.
-- **Stock:** shops don't give restock dates. If something we need goes out of stock, email the shop and ask about back-orders.
+- **Avoid HV packs for the Eggtimer.** That rules out the Unmanned Tech 300 mAh HV and the RobotShop iFlight HV pack, unless we only ever charge them to 4.2 V.
+- **Stock:** shops don't give restock dates. If something we need goes out of stock, we should email the shop and ask about back-orders.
 
 ---
-
-## Open questions for the team
-
-- [ ] **Is the flight computer the same board as the rideshare PCB?** (Recommended: it's lighter and gives a better battery margin.)
-- [ ] **Where does the flight computer go?** It needs to be in the same section as the big battery and the customer bay.
-- [ ] **How much power does our board really use?** Measure it once it's built.
-- [ ] **Altimeter:** Eggtimer Apogee unless the team objects (barometric confirmed, cheap, in stock).
-- [ ] **Which motor, and what delay options** does it have?
 
 ## Next steps (January)
 

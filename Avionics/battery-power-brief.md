@@ -84,7 +84,7 @@ It's fine. It just means the cell has no built-in safety circuit, so **we** add 
 
 **Or:** a protected 18650 has the safety circuit built in. Its cut-off must be at least 6-8 A, and it's ~69 mm long, so we need to check if it fits the cradle.
 
-## 🔩 Mounting the big battery
+## Mounting the big battery
 
 - **Round cells are allowed.** The NRC spec has no rule on battery shape or chemistry. The rules that matter are "nothing can move under launch/parachute loads" (`ESS-003`) and the outside switch (`ESS-002`). The spec also says to follow the UKRA Safety Code (`ARY-002`), so i guess it's worth a quick check there too tho i doubt it concerns this part.
 - **Size:** about **18 mm × 65 mm**, ~48 g.

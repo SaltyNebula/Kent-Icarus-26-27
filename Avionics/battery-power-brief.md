@@ -6,7 +6,7 @@
 
 ---
 
-## The short version (I'll provide the longer version later this week)
+## The short version (I'll provide the longer version into the folder later this week but this is pretty much enough)
 
 We're using **two batteries**:
 
